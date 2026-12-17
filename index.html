@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数据库题库">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-weight='700' text-anchor='middle' fill='white' font-family='Arial, sans-serif'%3EQ%3C/text%3E%3C/svg%3E">
+<title>数据库技术与应用 · 选择题题库</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--brand2:#eef2ff;--ok:#059669;--okbg:#ecfdf5;--bad:#dc2626;--badbg:#fef2f2;--warn:#b45309}
+*{box-sizing:border-box}
+button,.flashcard,.quiz-opt,.opt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:26px 16px 70px}
+header h1{font-size:24px;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.stats{display:flex;gap:10px;margin-bottom:18px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--brand);line-height:1.3}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:#e9ebf5;border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:9px;font-size:14px;color:#4b5563;cursor:pointer}
+.tabs button.active{background:#fff;color:var(--brand);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;background:#fff;color:var(--ink)}
+.counter{color:var(--muted);font-size:13px;margin-left:auto}
+.card-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(17,24,39,.04)}
+.flashcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px 14px;min-height:220px;cursor:pointer;box-shadow:0 2px 10px rgba(17,24,39,.04);transition:box-shadow .15s}
+.flashcard:hover{box-shadow:0 4px 16px rgba(17,24,39,.08)}
+.fc-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--brand2);color:var(--brand);white-space:nowrap}
+.tag.t2{background:#eef2ff;color:#4338ca}.tag.t3{background:#ecfeff;color:#0e7490}.tag.thw{background:#fef3c7;color:#92400e}
+.fc-q{font-size:17px;font-weight:600;margin:6px 0 12px}
+.opt{display:flex;gap:8px;padding:7px 10px;border-radius:9px;border:1px solid #eef0f5;margin:6px 0;font-size:14px;align-items:flex-start}
+.ol{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#eef2ff;color:var(--brand);font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px}
+.opt.right{border-color:#a7f3d0;background:var(--okbg)}
+.opt.right .ol{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#fecaca;background:var(--badbg)}
+.opt.wrong .ol{background:var(--bad);color:#fff}
+.fc-answer{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.ans-line{color:var(--ok);font-weight:600;font-size:15px}
+.exp{margin-top:8px;font-size:14px;color:#374151;background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:10px 12px}
+.exp b{color:var(--muted);font-weight:600}
+.fc-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;font-family:inherit}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;color:var(--ink)}
+.btn:hover{border-color:#c7d2fe;background:#fafaff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#4338ca}
+.btn.on{background:var(--okbg);border-color:#a7f3d0;color:var(--ok);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.list-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.lhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.lno{font-size:12px;color:var(--muted)}
+.lq{font-weight:600;font-size:15px;margin-bottom:8px}
+.lopt{font-size:13px;padding:5px 8px;border-radius:8px;margin:4px 0}
+.lopt.right{background:var(--okbg);color:#065f46;font-weight:600}
+.lexp{font-size:13px;color:#4b5563;margin-top:8px;background:#f8fafc;border-radius:9px;padding:8px 10px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;color:var(--muted);margin-left:auto}
+.mini.on{background:var(--okbg);border-color:#a7f3d0;color:var(--ok)}
+.quiz-start{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center}
+.quiz-start h2{margin:0 0 6px;font-size:19px}
+.quiz-start p{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.quiz-opt{display:flex;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);margin:8px 0;font-size:14px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.quiz-opt:hover{border-color:#c7d2fe;background:#fafaff}
+.quiz-opt.right{border-color:#a7f3d0;background:var(--okbg)}
+.quiz-opt.wrong{border-color:#fecaca;background:var(--badbg)}
+.quiz-opt:disabled{cursor:default}
+.quiz-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.progress{flex:1;height:6px;background:#e9ebf5;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center}
+.result .score{font-size:38px;font-weight:800;color:var(--brand);line-height:1.2}
+.result .score small{font-size:14px;font-weight:500;color:var(--muted)}
+.result p{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.wrong-list{text-align:left;margin-top:18px}
+.wrong-list h3{font-size:15px;margin:14px 0 8px}
+footer{text-align:center;color:#9ca3af;font-size:12px;margin:26px 0 0}
+[hidden]{display:none!important}
+@media (max-width:520px){.wrap{padding:18px 12px 60px}header h1{font-size:20px}.stat b{font-size:20px}.fc-q{font-size:16px}.btn{padding:11px 14px;min-height:44px;font-size:15px}.quiz-opt{padding:12px}.opt{padding:9px 10px;font-size:15px}.flashcard{padding:16px 14px}.tabs button{min-height:42px}.controls{gap:8px}.controls .btn{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>数据库技术与应用 · 选择题题库</h1>
+    <p class="sub">翻卡记忆 · 题库列表 · 自测考核 · 错题复盘</p>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>收录题目</span></div>
+      <div class="stat"><b id="statMastered">0</b><span>已掌握</span></div>
+      <div class="stat"><b id="statBest">—</b><span>最佳成绩</span></div>
+    </div>
+  </header>
+  <nav class="tabs">
+    <button data-tab="cards" class="active">记忆卡片</button>
+    <button data-tab="list">题库列表</button>
+    <button data-tab="quiz">自测考核</button>
+  </nav>
+
+  <section id="tab-cards">
+    <div class="toolbar">
+      <select id="cardSrc" onchange="setSrc(this.value)"></select>
+      <span class="counter" id="cardCounter"></span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="cardFlip()">
+      <div class="fc-top"><span class="tag" id="fcTag"></span></div>
+      <div class="fc-q" id="fcQ"></div>
+      <div class="fc-opts" id="fcOpts"></div>
+      <div class="fc-answer" id="fcAns" hidden></div>
+      <div class="fc-hint" id="fcHint">点击卡片查看答案</div>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="cardPrev()">上一题</button>
+      <button class="btn" onclick="cardShuffle()">打乱顺序</button>
+      <button class="btn" id="masterBtn" onclick="toggleMaster()">标记已掌握</button>
+      <button class="btn" onclick="cardNext()">下一题</button>
+    </div>
+  </section>
+
+  <section id="tab-list" hidden>
+    <div class="toolbar">
+      <select id="listSrc" onchange="setSrc(this.value)"></select>
+      <span class="counter" id="listCount"></span>
+    </div>
+    <div id="listBody"></div>
+  </section>
+
+  <section id="tab-quiz" hidden>
+    <div id="quizBody"></div>
+  </section>
+
+  <footer>数据库技术与应用选择题库 · 共 50 题 · 数据保存在本机浏览器</footer>
+</div>
+
+<script>
+const QUESTIONS = [{"id": "c2-1", "src": "第二章", "num": 1, "q": "以下关于数据库概念模型的叙述中，错误的是（ ）。", "opts": ["设计人员依据概念模型编写程序", "概念模型不依赖于具体的DBMS", "概念模型与所采用的计算机硬件无关", "概念模型是对现实世界的抽象"], "ans": 0, "exp": "概念模型面向现实世界建模，独立于具体的 DBMS 和计算机硬件；应用程序依据外模式和逻辑模型编写，因此 A 错误。"}, {"id": "c2-2", "src": "第二章", "num": 2, "q": "层次型、网状型和关系型数据的划分原则是（ ）。", "opts": ["记录长度", "文件的大小", "联系的复杂程度", "数据之间的联系方式"], "ans": 3, "exp": "层次模型、网状模型和关系模型的划分依据是数据之间的联系方式。"}, {"id": "c2-3", "src": "第二章", "num": 3, "q": "一个工作人员可以使用多台计算机，而一台计算机可被多个人使用，则实体工作人员与实体计算机之间的联系是（ ）。", "opts": ["一对一", "一对多", "多对多", "多对一"], "ans": 2, "exp": "一个工作人员可使用多台计算机，一台计算机可被多人使用，双方都是“多”，故为多对多联系。"}, {"id": "c2-4", "src": "第二章", "num": 4, "q": "数据库系统按不同层次可采用不同的数据模型，一般可分为三层:物理层、概念层和（ ）。", "opts": ["系统层", "服务层", "客户层", "逻辑层"], "ans": 3, "exp": "数据模型一般分为物理层、概念层和逻辑层三层。"}, {"id": "c2-5", "src": "第二章", "num": 5, "q": "实体型与实体集之间的关系是（ ）。", "opts": ["型与值", "整体与部分", "两者含义相同", "两者无关"], "ans": 0, "exp": "实体型是同类实体的类型（结构），实体集是同类实体的集合（值），二者是“型与值”的关系。"}, {"id": "c2-6", "src": "第二章", "num": 6, "q": "下列选项中，属于1:n联系的两个实体集是（ ）。", "opts": ["所在部门与职工", "图书与作者", "运动项目与参赛运动员", "人与身份证"], "ans": 0, "exp": "一个部门有多名职工，一名职工属于一个部门，所以所在部门与职工是 1:n 联系。"}, {"id": "c2-7", "src": "第二章", "num": 7, "q": "一间宿舍可住多个学生，一个学生只能住在一间宿舍，则实体宿舍和学生之间的联系是（ ）。", "opts": ["一对一", "一对多", "多对一", "多对多"], "ans": 1, "exp": "一间宿舍可住多个学生，一个学生只能住一间宿舍，因此宿舍对学生是一对多（1:n）联系。"}, {"id": "c2-8", "src": "第二章", "num": 8, "q": "设有借书信息表，结构为:借书信息(借书证号，借书人，住址，联系电话，图书号，书名，借书日期)，每个借书人一次只能借一本书，则该表的主键是（ ）。", "opts": ["借书证号，图书号", "借书证号", "借书证号，借书人", "借书证号，图书号，借书日期"], "ans": 1, "exp": "每个借书人一次只能借一本书，借书证号即可唯一确定一条借阅记录，故主键为借书证号。"}, {"id": "c2-9", "src": "第二章", "num": 9, "q": "设有E-R图，含有A、B两个实体，A、B之间联系的类型是m:n，则将该E-R图转换为关系模式时，关系模式的数量是（ ）。", "opts": ["3", "2", "1", "4"], "ans": 0, "exp": "两个实体各转换为一个关系模式，m:n 联系单独转换为一个关系模式，共 3 个。"}, {"id": "c2-10", "src": "第二章", "num": 10, "q": "将E-R图转换为关系模式时，实体和联系都可以表示为（ ）。", "opts": ["属性", "键", "关系", "域"], "ans": 2, "exp": "将 E-R 图转换为关系模式时，实体和联系都表示为关系。"}, {"id": "c2-11", "src": "第二章", "num": 11, "q": "关于E-R图，以下描述中正确的是（ ）。", "opts": ["实体可以包含多个属性，但联系不能包含自己的属性", "联系仅存在于两个实体之间，即只有二元联系", "两个实体之间的联系可分为1:1、1:n、m:n三种", "通常使用E-R图建立数据库的物理模型"], "ans": 2, "exp": "两个实体间的联系基本类型有 1:1、1:n、m:n 三种；联系也可以带属性，E-R 图用于概念模型。"}, {"id": "c2-12", "src": "第二章", "num": 12, "q": "在E-R图中，用来表示实体的图形是（ ）。", "opts": ["椭圆形", "矩形", "菱形", "三角形"], "ans": 1, "exp": "E-R 图中矩形表示实体，菱形表示联系，椭圆形表示属性。"}, {"id": "c2-13", "src": "第二章", "num": 13, "q": "关于E-R图，以下描述中正确的是（ ）。", "opts": ["实体和联系都可以包含自己的属性", "两个实体之间的联系可分为1:1、1:n两种", "通常使用E-R图建立数据库的物理模型", "E-R图中的实体集必须具有一个唯一标识的属性"], "ans": 0, "exp": "实体和联系都可以有自己的属性；D 项“必须具有唯一标识属性”不是 E-R 图的绝对要求。"}, {"id": "c2-14", "src": "第二章", "num": 14, "q": "一个教师可讲授多门课程，一门课程可由多个教师讲授，则实体教师和课程间的联系是（ ）。", "opts": ["1:1联系", "1:n联系", "m:1联系", "m:n联系"], "ans": 3, "exp": "一个教师可讲授多门课程，一门课程可由多个教师讲授，是 m:n 联系。"}, {"id": "c2-15", "src": "第二章", "num": 15, "q": "关系模型中，域的含义是（ ）。", "opts": ["属性的取值范围", "元组", "属性", "属性值"], "ans": 0, "exp": "域是关系中属性的取值范围。"}, {"id": "c2-16", "src": "第二章", "num": 16, "q": "公司中有多个部门和多名职员，每个职员只能属于一个部门，一个部门可以有多名职员，则实体部门和职员间的联系是（ ）。", "opts": ["1:1联系", "m:1联系", "1:n联系", "m:n联系"], "ans": 2, "exp": "一个部门有多名职员，一名职员只属于一个部门，部门和职员是 1:n 联系。"}, {"id": "c2-17", "src": "第二章", "num": 17, "q": "在关系数据库中，用来表示实体间联系的是（ ）。", "opts": ["属性", "二维表", "网状结构", "树状结构"], "ans": 1, "exp": "关系数据库中实体间的联系通过关系（二维表）来表示。"}, {"id": "c2-18", "src": "第二章", "num": 18, "q": "使用二维表结构来表示实体及实体间联系的模型是（ ）。", "opts": ["关系模型", "层次模型", "网状模型", "面向对象模型"], "ans": 0, "exp": "用二维表结构表示实体及实体间联系的模型是关系模型。"}, {"id": "c2-19", "src": "第二章", "num": 19, "q": "参照完整性用来确保关系之间关联列的（ ）。", "opts": ["数据完整性", "数据一致性", "数据正确性", "以上都不是"], "ans": 1, "exp": "参照完整性约束外键的取值，保证关系之间关联列的数据一致性。"}, {"id": "c2-20", "src": "第二章", "num": 20, "q": "数据库中，用来抽象、表示现实世界中数据和信息的工具是（ ）。", "opts": ["数据模型", "数据定义语言", "关系范式", "数据表"], "ans": 0, "exp": "数据模型是数据库中用来抽象、表示现实世界中数据和信息的工具。"}, {"id": "c2-21", "src": "第二章", "num": 21, "q": "某医院预约系统的部分需求为:患者可以查看医院发布的专家特长介绍及其坐诊时间，系统记录患者信息，患者预约特定时间就诊。用E-R图对其进行数据建模时，患者是（ ）。", "opts": ["实体", "属性", "联系", "弱实体"], "ans": 0, "exp": "患者是系统中需要记录的对象，属于实体；预约是患者与医生/时间之间的联系。"}, {"id": "c3-1", "src": "第三章", "num": 1, "q": "专门的关系运算不包括下列中的（ ）。", "opts": ["连接运算", "选择运算", "投影运算", "交运算"], "ans": 3, "exp": "专门的关系运算包括选择、投影、连接、除；交运算属于传统的集合运算。"}, {"id": "c3-2", "src": "第三章", "num": 2, "q": "下列描述正确的是（ ）。", "opts": ["一个数据库只能包含一个数据表", "一个数据库可以包含多个数据表", "一个数据库只能包含两个数据表", "一个数据表可以包含多个数据库"], "ans": 1, "exp": "一个数据库可以包含多个数据表。"}, {"id": "c3-3", "src": "第三章", "num": 3, "q": "在关系模型中，“关系中不允许出现相同的元组”的约束是通过（ ）实现的。", "opts": ["候选键", "主键", "外键", "超键"], "ans": 1, "exp": "关系模型中不允许出现相同的元组，是通过主键（候选键）约束实现的。"}, {"id": "c3-4", "src": "第三章", "num": 4, "q": "在数据库中，产生数据不一致的根本原因是（ ）。", "opts": ["数据存储量太大", "没有严格保护数据", "未对数据进行完整性控制", "数据冗余"], "ans": 3, "exp": "数据冗余是产生数据不一致的根本原因。"}, {"id": "c3-5", "src": "第三章", "num": 5, "q": "设有关系模式 R(S,D,M)，其函数依赖集 F= {S→D,D→M}，则关系模式 R 至少满足（ ）。", "opts": ["1NF", "2NF", "3NF", "BCNF"], "ans": 1, "exp": "S→D、D→M 存在传递依赖，满足 2NF 但不满足 3NF。"}, {"id": "c3-6", "src": "第三章", "num": 6, "q": "设 R 是一个关系模式，如果 R 中每个属性 A_i 的值域中的每个值都是不可分解的，则称 R 属于（ ）。", "opts": ["第一范式", "第二范式", "第三范式", "BCNF"], "ans": 0, "exp": "第一范式要求每个属性都是不可再分的（值域中的每个值不可分解）。"}, {"id": "c3-7", "src": "第三章", "num": 7, "q": "有两个基本关系(表):学生(学号，姓名，系号)，系(系号，系名，系主任)，学生表的主键为学号，系表的主键为系号，因而系号是学生表的（ ）。", "opts": ["主键", "外键", "域", "映射"], "ans": 1, "exp": "系号是学生表中引用系表主键的属性，因此是外键。"}, {"id": "c3-8", "src": "第三章", "num": 8, "q": "下列对关系数据库的描述中，不正确的是（ ）。", "opts": ["每一列的分量是同一种类型的数据来自同一个域", "不同列的数据可以出自同一个域", "行的顺序可以随意交换，但列的顺序不能随意交换", "关系中的任意两个元组不能完全相同"], "ans": 2, "exp": "关系的行顺序和列顺序都可以随意交换，C 项说法错误。"}, {"id": "c3-9", "src": "第三章", "num": 9, "q": "若 D1={a1,a2,a3}，D2={b1,b2,b3}，则 D1×D2 集合内共有（ ）个元组。", "opts": ["6", "8", "9", "12"], "ans": 2, "exp": "D1×D2 的元组数 = 3×3 = 9。"}, {"id": "c3-10", "src": "第三章", "num": 10, "q": "在关系数据库中，投影操作是指从关系中（ ）。", "opts": ["抽出特定的记录", "抽出特定的字段", "建立相应的映射", "建立相应的图形"], "ans": 1, "exp": "投影是从关系中抽出特定的字段（列）。"}, {"id": "c3-11", "src": "第三章", "num": 11, "q": "关系数据库中元组的集合称为关系。通常标识元组的属性或最小属性组的是（ ）。", "opts": ["标记", "字段", "主键", "索引"], "ans": 2, "exp": "主键（候选键）是唯一标识元组的最小属性组。"}, {"id": "c3-12", "src": "第三章", "num": 12, "q": "在关系数据库实体之间，联系是通过（ ）实现的。", "opts": ["网状结构", "树状结构", "二维表", "线性表"], "ans": 2, "exp": "关系数据库中实体间的联系通过二维表实现。"}, {"id": "c3-13", "src": "第三章", "num": 13, "q": "公司中有多个部门和多名职员，每名职员都只能属于一个部门，一个部门可以有多名职员，则实体部门和职员间的联系是（ ）。", "opts": ["1:n 联系", "m:n 联系", "1:1 联系", "m:1 联系"], "ans": 0, "exp": "一个部门有多名职员，一名职员只属于一个部门，是 1:n 联系。"}, {"id": "c3-14", "src": "第三章", "num": 14, "q": "在满足实体完整性约束的条件下，一个关系中（ ）。", "opts": ["可以没有候选键", "只能有一个候选键", "必须有多个候选键", "应该有一个或者多个候选键"], "ans": 3, "exp": "实体完整性要求关系中有一个或多个候选键，且主属性不能取空值。"}, {"id": "c3-15", "src": "第三章", "num": 15, "q": "设有表示学生选课的 3 张表:学生 S(学号，姓名，性别，年龄，身份证号)，课程 C(课号，课名)，选课 SC(学号，课号，成绩)，则表 SC 的主键为（ ）。", "opts": ["课号，成绩", "学号，成绩", "学号，课号", "学号，姓名，成绩"], "ans": 2, "exp": "选课表 SC 的主键是学号与课号的组合（学号，课号）。"}, {"id": "c3-16", "src": "第三章", "num": 16, "q": "在下列关系运算中，不改变关系表中的属性个数但能减少元组个数的是（ ）。", "opts": ["并", "交", "投影", "笛卡儿积"], "ans": 1, "exp": "交运算不改变属性个数但可能减少元组；投影会减少属性个数。"}, {"id": "c3-17", "src": "第三章", "num": 17, "q": "下列叙述中正确的是（ ）。", "opts": ["为了建立一个关系，首先要构造数据的逻辑关系", "表示关系的二维表中各元组的每一个分量都还可以分成若干数据项", "一个关系的属性名表称为关系模式", "一个关系可以包括多个二维表"], "ans": 2, "exp": "关系模式是关系的属性名表（结构），一个关系对应一张二维表。"}, {"id": "c3-18", "src": "第三章", "num": 18, "q": "关系模式规范化的最起码的要求是达到第一范式，即满足（ ）。", "opts": ["每个非主属性都完全依赖于主键", "主属性唯一标识关系中的元组", "关系中的元组不可重复", "每个属性都是不可再分的"], "ans": 3, "exp": "第一范式要求每个属性都是不可再分的数据项。"}, {"id": "c3-19", "src": "第三章", "num": 19, "q": "在关系模式 R 中，Y 函数依赖于 X 的语义是（ ）。", "opts": ["在 R 的某一个关系中，若两个元组的 X 值相等，则 Y 值也相等", "在 R 的某一个关系中，若两个元组的 X 值相等，则 Y 值不相等", "在 R 的某一个关系中，Y 值应与 X 值相等", "在 R 的某一个关系中，Y 值不应与 X 值相等"], "ans": 0, "exp": "Y 函数依赖于 X：任意两个元组若 X 值相等，则 Y 值也相等。"}, {"id": "hw-1", "src": "作业20260930", "num": 1, "q": "下面列出的数据库管理技术发展的三个阶段中，没有专门的软件对数据进行管理的是（ ）。 I．人工管理阶段 II．文件系统阶段 III．数据库阶段", "opts": ["I 和 II", "只有 II", "II 和 III", "只有 I"], "ans": 3, "exp": "人工管理阶段没有专门的软件对数据进行管理。"}, {"id": "hw-2", "src": "作业20260930", "num": 2, "q": "DBMS提供DML实现对数据的操作。可以独立交互使用的DML称为（）", "opts": ["独立型", "嵌入型", "宿主型", "自含型"], "ans": 3, "exp": "可以独立交互使用的 DML 称为自含型（交互型）DML。"}, {"id": "hw-3", "src": "作业20260930", "num": 3, "q": "位于用户和操作系统之间的一层数据管理软件是（）", "opts": ["DBS", "DBMS", "DB", "MIS"], "ans": 1, "exp": "DBMS 是位于用户与操作系统之间的一层数据管理软件。"}, {"id": "hw-4", "src": "作业20260930", "num": 4, "q": "下列关于数据库系统特点的叙述中，正确的一项是（）", "opts": ["数据库系统中概念模式改变，则需将与其有关的子模式做相应改变，否则用户程序需改写", "数据一致性是指数据库中数据类型的一致", "各类用户程序均可随意地使用数据库中的各种数据", "数据库系统的存储模式如有改变，概念模式无需改动"], "ans": 3, "exp": "数据库系统的存储模式改变时，概念模式无需改动，体现了物理独立性。"}, {"id": "hw-5", "src": "作业20260930", "num": 5, "q": "数据库管理系统与操作系统、应用软件的层次关系从核心到外围依次是（）", "opts": ["OS、应用软件、DBMS", "DBMS、应用软件、OS", "OS、DBMS、应用软件", "DBMS、OS、应用软件"], "ans": 2, "exp": "从核心到外围依次是：操作系统（OS）→ 数据库管理系统（DBMS）→ 应用软件。"}, {"id": "hw-6", "src": "作业20260930", "num": 6, "q": "下述（ ）不是DBA数据库管理员的职责 。", "opts": ["数据库管理系统设计", "定义数据库模式", "完整性约束说明", "数据库安全"], "ans": 0, "exp": "DBMS 本身的设计与实现是厂商的工作，不属于 DBA 的职责。"}, {"id": "hw-7", "src": "作业20260930", "num": 7, "q": "数据库技术的三级模式中，数据的全局逻辑结构用（）来描述", "opts": ["子模式", "存储模式", "模式", "用户模式"], "ans": 2, "exp": "模式（概念模式）描述数据库的全局逻辑结构。"}, {"id": "hw-8", "src": "作业20260930", "num": 8, "q": "数据库物理存储方式的描述称为（ ）", "opts": ["概念模式", "逻辑模式", "外模式", "内模式"], "ans": 3, "exp": "内模式描述数据的物理存储方式。"}, {"id": "hw-9", "src": "作业20260930", "num": 9, "q": "单个用户使用的数据视图的描述称为（）", "opts": ["内模式", "存储模式", "外模式", "概念模式"], "ans": 2, "exp": "外模式是单个用户看到的数据视图。"}, {"id": "hw-10", "src": "作业20260930", "num": 10, "q": "下列四项中，不属于数据库系统的特点的是（ ）", "opts": ["数据冗余度大", "数据由DBMS统一管理和控制", "数据结构化", "数据独立性强"], "ans": 0, "exp": "数据库系统的特点是数据冗余度小、数据结构化、数据独立性强、由 DBMS 统一管理。"}];
+const SRC_LIST = ["全部", "第二章", "第三章", "作业20260930"];
+
+const store = {
+  key: "dsh-db-question-bank-v1",
+  mastered: new Set(),
+  wrong: new Set(),
+  best: null,
+  load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(this.key) || "{}");
+      if (Array.isArray(d.mastered)) this.mastered = new Set(d.mastered);
+      if (Array.isArray(d.wrong)) this.wrong = new Set(d.wrong);
+      if (d.best && typeof d.best.correct === "number" && typeof d.best.total === "number") this.best = d.best;
+    } catch (e) {}
+  },
+  save() {
+    try {
+      localStorage.setItem(this.key, JSON.stringify({ mastered: [...this.mastered], wrong: [...this.wrong], best: this.best }));
+    } catch (e) {}
+  }
+};
+
+const state = {
+  tab: "cards",
+  src: "全部",
+  card: { idx: 0, flipped: false, order: [] },
+  quiz: null
+};
+
+function byId(id) { return QUESTIONS.find(q => q.id === id); }
+function filtered() { return state.src === "全部" ? QUESTIONS.slice() : QUESTIONS.filter(q => q.src === state.src); }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function resetCardOrder() {
+  state.card.order = filtered().map(q => q.id);
+  state.card.idx = 0;
+  state.card.flipped = false;
+}
+
+function updateStats() {
+  document.getElementById("statTotal").textContent = QUESTIONS.length;
+  document.getElementById("statMastered").textContent = store.mastered.size;
+  document.getElementById("statBest").textContent = store.best ? store.best.correct + "/" + store.best.total : "—";
+}
+
+function setSrc(v) {
+  state.src = v;
+  document.getElementById("cardSrc").value = v;
+  document.getElementById("listSrc").value = v;
+  resetCardOrder();
+  if (state.tab === "cards") renderCards();
+  if (state.tab === "list") renderList();
+  if (state.tab === "quiz" && state.quiz && state.quiz.done === false) { /* 答题中不打断 */ }
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("tab-cards").hidden = tab !== "cards";
+  document.getElementById("tab-list").hidden = tab !== "list";
+  document.getElementById("tab-quiz").hidden = tab !== "quiz";
+  if (tab === "cards") renderCards();
+  if (tab === "list") renderList();
+  if (tab === "quiz") renderQuiz();
+}
+
+/* ---------- 记忆卡片 ---------- */
+function renderCards() {
+  const order = state.card.order;
+  const q = order.length ? byId(order[state.card.idx]) : null;
+  const box = document.getElementById("flashcard");
+  if (!q) {
+    document.getElementById("fcQ").textContent = "当前筛选下没有题目";
+    document.getElementById("fcOpts").innerHTML = "";
+    document.getElementById("fcAns").hidden = true;
+    document.getElementById("cardCounter").textContent = "0 / 0";
+    return;
+  }
+  document.getElementById("cardCounter").textContent = (state.card.idx + 1) + " / " + order.length;
+  document.getElementById("fcTag").textContent = q.src + " · 第 " + q.num + " 题";
+  document.getElementById("fcQ").textContent = q.q;
+  document.getElementById("fcOpts").innerHTML = q.opts.map((o, i) =>
+    '<div class="opt' + (state.card.flipped && i === q.ans ? " right" : "") + '"><span class="ol">' + "ABCD"[i] + "</span><span>" + esc(o) + "</span></div>"
+  ).join("");
+  const ans = document.getElementById("fcAns");
+  if (state.card.flipped) {
+    ans.hidden = false;
+    ans.innerHTML = '<div class="ans-line">正确答案：' + "ABCD"[q.ans] + ". " + esc(q.opts[q.ans]) + '</div>' +
+      '<div class="exp"><b>解析：</b>' + esc(q.exp) + '</div>';
+    document.getElementById("fcHint").textContent = "点击卡片返回题目";
+  } else {
+    ans.hidden = true;
+    ans.innerHTML = "";
+    document.getElementById("fcHint").textContent = "点击卡片查看答案";
+  }
+  const mb = document.getElementById("masterBtn");
+  const m = store.mastered.has(q.id);
+  mb.textContent = m ? "✓ 已掌握" : "标记已掌握";
+  mb.classList.toggle("on", m);
+}
+function cardFlip() { state.card.flipped = !state.card.flipped; renderCards(); }
+function cardPrev() {
+  if (!state.card.order.length) return;
+  state.card.idx = (state.card.idx - 1 + state.card.order.length) % state.card.order.length;
+  state.card.flipped = false; renderCards();
+}
+function cardNext() {
+  if (!state.card.order.length) return;
+  state.card.idx = (state.card.idx + 1) % state.card.order.length;
+  state.card.flipped = false; renderCards();
+}
+function cardShuffle() {
+  state.card.order = shuffle(filtered().map(q => q.id));
+  state.card.idx = 0; state.card.flipped = false; renderCards();
+}
+function toggleMaster() {
+  const id = state.card.order[state.card.idx];
+  if (!id) return;
+  if (store.mastered.has(id)) store.mastered.delete(id); else store.mastered.add(id);
+  store.save(); updateStats(); renderCards();
+}
+function mark(id) {
+  if (store.mastered.has(id)) store.mastered.delete(id); else store.mastered.add(id);
+  store.save(); updateStats(); renderList();
+}
+
+/* ---------- 题库列表 ---------- */
+function renderList() {
+  const list = filtered();
+  document.getElementById("listCount").textContent = "共 " + list.length + " 题";
+  document.getElementById("listBody").innerHTML = list.map((q, i) => {
+    const m = store.mastered.has(q.id);
+    return '<div class="list-item">' +
+      '<div class="lhead"><span class="tag">' + esc(q.src) + '</span><span class="lno">第 ' + q.num + ' 题</span>' +
+      '<button class="mini' + (m ? " on" : "") + '" onclick="mark(\'' + q.id + '\')">' + (m ? "✓ 已掌握" : "标记已掌握") + '</button></div>' +
+      '<div class="lq">' + esc(q.q) + '</div>' +
+      '<div class="lopts">' + q.opts.map((o, k) =>
+        '<div class="lopt' + (k === q.ans ? " right" : "") + '"><b>' + "ABCD"[k] + ".</b> " + esc(o) + '</div>'
+      ).join("") + '</div>' +
+      '<div class="lexp"><b>答案：</b>' + "ABCD"[q.ans] + '　<b>解析：</b>' + esc(q.exp) + '</div>' +
+      '</div>';
+  }).join("");
+}
+
+/* ---------- 自测考核 ---------- */
+function renderQuiz() {
+  const box = document.getElementById("quizBody");
+  if (!state.quiz) {
+    const n = filtered().length;
+    const wrongN = filtered().filter(q => store.wrong.has(q.id)).length;
+    box.innerHTML = '<div class="quiz-start">' +
+      '<h2>开始自测考核</h2>' +
+      '<p>当前筛选：' + esc(state.src) + '，共 ' + n + ' 题' + (wrongN ? '（其中错题 ' + wrongN + ' 题）' : '') + '</p>' +
+      '<label style="font-size:13px;color:#4b5563;display:inline-flex;gap:6px;align-items:center;margin-bottom:14px"><input type="checkbox" id="quizShuffle" checked> 打乱题目顺序</label><br>' +
+      '<button class="btn primary" onclick="startQuiz(false)">开始答题</button>' +
+      (wrongN ? ' <button class="btn" onclick="startQuiz(true)">只做错题（' + wrongN + '）</button>' : '') +
+      '</div>';
+    return;
+  }
+  const qz = state.quiz;
+  if (qz.done) { renderQuizResult(); return; }
+  const q = byId(qz.order[qz.pos]);
+  const chosen = qz.answers[qz.pos];
+  const total = qz.order.length;
+  const done = chosen != null;
+  box.innerHTML = '<div class="quiz-head"><span>' + (qz.pos + 1) + ' / ' + total + '</span>' +
+    '<span class="progress"><i style="width:' + Math.round((qz.pos + (done ? 1 : 0)) / total * 100) + '%"></i></span>' +
+    '<span class="tag">' + esc(q.src) + '</span></div>' +
+    '<div class="card-box">' +
+    '<div class="fc-q">' + esc(q.q) + '</div>' +
+    q.opts.map((o, k) => {
+      let cls = "quiz-opt";
+      if (done) { if (k === q.ans) cls += " right"; if (k === chosen && chosen !== q.ans) cls += " wrong"; }
+      return '<button class="' + cls + '" ' + (done ? "disabled" : "") + ' onclick="answerQuiz(' + k + ')"><span class="ol">' + "ABCD"[k] + '</span><span>' + esc(o) + '</span></button>';
+    }).join("") +
+    (done ? '<div class="fc-answer"><div class="ans-line">' + (chosen === q.ans ? "✓ 回答正确" : "✗ 回答错误") + '，正确答案：' + "ABCD"[q.ans] + '. ' + esc(q.opts[q.ans]) + '</div><div class="exp"><b>解析：</b>' + esc(q.exp) + '</div></div>' : "") +
+    '</div>' +
+    '<div class="controls">' +
+    (done ? '<button class="btn primary" onclick="nextQuiz()">' + (qz.pos + 1 >= total ? "查看成绩" : "下一题") + '</button>' : '') +
+    '<button class="btn" onclick="quitQuiz()">结束本次</button>' +
+    '</div>';
+}
+function startQuiz(onlyWrong) {
+  let list = filtered();
+  if (onlyWrong) list = list.filter(q => store.wrong.has(q.id));
+  if (!list.length) { alert("当前筛选下没有错题"); return; }
+  const doShuffle = document.getElementById("quizShuffle") ? document.getElementById("quizShuffle").checked : true;
+  const order = (doShuffle ? shuffle(list) : list).map(q => q.id);
+  state.quiz = { order: order, pos: 0, answers: order.map(() => null), done: false };
+  renderQuiz();
+}
+function answerQuiz(i) {
+  const qz = state.quiz;
+  if (!qz || qz.done || qz.answers[qz.pos] != null) return;
+  qz.answers[qz.pos] = i;
+  const q = byId(qz.order[qz.pos]);
+  if (i === q.ans) store.wrong.delete(q.id); else store.wrong.add(q.id);
+  store.save();
+  renderQuiz();
+}
+function nextQuiz() {
+  const qz = state.quiz;
+  if (!qz) return;
+  if (qz.pos + 1 >= qz.order.length) { qz.done = true; finishQuiz(); }
+  else { qz.pos += 1; }
+  renderQuiz();
+}
+function quitQuiz() { state.quiz = null; renderQuiz(); }
+function finishQuiz() {
+  const qz = state.quiz;
+  let correct = 0;
+  qz.order.forEach((id, i) => { if (qz.answers[i] === byId(id).ans) correct++; });
+  const total = qz.order.length;
+  if (!store.best || correct / total > store.best.correct / store.best.total || (correct / total === store.best.correct / store.best.total && total > store.best.total)) {
+    store.best = { correct: correct, total: total };
+    store.save();
+  }
+  updateStats();
+  qz.correct = correct;
+}
+function renderQuizResult() {
+  const qz = state.quiz;
+  const total = qz.order.length;
+  const correct = qz.correct || 0;
+  const pct = Math.round(correct / total * 100);
+  const wrongIds = qz.order.filter((id, i) => qz.answers[i] !== byId(id).ans);
+  document.getElementById("quizBody").innerHTML = '<div class="result">' +
+    '<div class="score">' + pct + '<small>%</small></div>' +
+    '<p>答对 ' + correct + ' / ' + total + ' 题' + (pct === 100 ? "，全部正确！" : "") + '</p>' +
+    '<button class="btn primary" onclick="startQuiz(false)">再来一次</button> ' +
+    '<button class="btn" onclick="quitQuiz()">返回</button>' +
+    (wrongIds.length ? '<div class="wrong-list"><h3>错题回顾（' + wrongIds.length + ' 题）</h3>' + wrongIds.map(id => {
+      const q = byId(id);
+      const mine = qz.answers[qz.order.indexOf(id)];
+      return '<div class="list-item"><div class="lhead"><span class="tag">' + esc(q.src) + '</span><span class="lno">第 ' + q.num + ' 题</span></div>' +
+        '<div class="lq">' + esc(q.q) + '</div>' +
+        '<div class="lopt wrong"><b>你的答案：</b>' + (mine == null ? "未作答" : "ABCD"[mine] + ". " + esc(q.opts[mine])) + '</div>' +
+        '<div class="lopt right"><b>正确答案：</b>' + "ABCD"[q.ans] + ". " + esc(q.opts[q.ans]) + '</div>' +
+        '<div class="lexp"><b>解析：</b>' + esc(q.exp) + '</div></div>';
+    }).join("") + '</div>' : "") +
+    '</div>';
+}
+
+function init() {
+  store.load();
+  const opts = SRC_LIST.map(s => '<option value="' + s + '">' + s + '</option>').join("");
+  document.getElementById("cardSrc").innerHTML = opts;
+  document.getElementById("listSrc").innerHTML = opts;
+  resetCardOrder();
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.addEventListener("keydown", e => {
+    if (state.tab !== "cards") return;
+    if (e.target && /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); cardPrev(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); cardNext(); }
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); cardFlip(); }
+  });
+  updateStats();
+  renderCards();
+}
+init();
+</script>
+</body>
+</html>
